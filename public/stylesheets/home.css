@@ -1,0 +1,27 @@
+:root {
+  --landing-ink: #152536;
+  --landing-muted: #607082;
+  --landing-accent: #2d7ff9;
+}
+
+.landing-page { color: var(--landing-ink); margin: -0.5rem -0.75rem 0; }
+.landing-hero { align-items: center; background: linear-gradient(90deg, rgba(7, 19, 34, .94) 0%, rgba(7, 19, 34, .76) 46%, rgba(7, 19, 34, .32) 100%), url('https://getwallpapers.com/wallpaper/full/7/5/c/53625.jpg') center/cover; display: flex; min-height: min(580px, calc(100vh - 70px)); padding: 4.5rem clamp(1.5rem, 8vw, 8rem); }
+.landing-hero__content { color: #fff; max-width: 650px; }
+.landing-eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .12em; margin-bottom: 1rem; text-transform: uppercase; }
+.landing-hero h1 { font-size: clamp(2.5rem, 5vw, 4.75rem); font-weight: 800; letter-spacing: -.055em; line-height: .98; margin-bottom: 1.4rem; }
+.landing-hero h1 span { color: #78b0ff; }
+.landing-lead { color: rgba(255, 255, 255, .82); font-size: 1.15rem; line-height: 1.65; max-width: 570px; }
+.landing-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.landing-actions .btn { border-radius: .7rem; font-weight: 600; }
+.landing-features { padding: 5rem 1rem 4rem; }
+.landing-intro { margin: 0 auto 2.5rem; max-width: 620px; }
+.landing-intro h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 750; letter-spacing: -.035em; }
+.landing-intro p:last-child, .landing-card p { color: var(--landing-muted); line-height: 1.65; }
+.landing-card { background: #fff; border: 1px solid #e7edf4; border-radius: 1rem; box-shadow: 0 .75rem 2rem rgba(22, 50, 77, .07); padding: 2rem; transition: transform .2s ease, box-shadow .2s ease; }
+.landing-card:hover { box-shadow: 0 1.1rem 2.6rem rgba(22, 50, 77, .12); transform: translateY(-4px); }
+.landing-card h3 { font-size: 1.15rem; font-weight: 700; margin: 1.25rem 0 .65rem; }
+.landing-card p { margin-bottom: 0; }
+.landing-icon { align-items: center; background: #eaf3ff; border-radius: .75rem; color: var(--landing-accent); display: flex; font-size: 1.2rem; height: 3rem; justify-content: center; width: 3rem; }
+.landing-signin { color: var(--landing-muted); margin: 2.25rem 0 0; }
+.landing-signin a { color: var(--landing-accent); font-weight: 600; }
+@media (max-width: 575.98px) { .landing-hero { min-height: 520px; padding: 3.5rem 1.5rem; } .landing-actions .btn { width: 100%; } .landing-features { padding-top: 3.5rem; } }

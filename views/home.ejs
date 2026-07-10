@@ -1,37 +1,55 @@
 <% layout('layouts/boilerplate'); %>
-   
-<div class="p-3 mb-2 bg-dark text-white">
-    <div  class="position-relative w-120 vh-50" style=" display: flex; justify-content: center; align-items: center; width: 100%; ">
- 
-                <img src="https://getwallpapers.com/wallpaper/full/7/5/c/53625.jpg" class="img-fluid" alt="Fitness">
-                <div style="position: absolute; top: 10%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 24px; font-weight: bold; text-align: center;">
-                    <h1 class="mb-3">Welcome to <span class="text-primary">Fitness Buddy</span></h1>
-                  </div>
-                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 24px; font-weight: bold; text-align: center;">
-                    Push Yourself, Because No One Else Is Going To Do It For You
-                  </div>
-            </div>
-            <div class="container mt-5">
-                <div class="row justify-content-center">
-                    <div class="col-md-4 text-center">
-                        <img src="https://s3.amazonaws.com/thisistoday-webassets/siteMedia/Devotion-Images/2019-10/workout.jpg" class="img-fluid rounded mb-3" alt="...">
-                        <p>Ready for some wins? Start tracking, it’s easy!</p>
-                    </div>
-                    <div class="col-md-4 text-center">
-                        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.vNo5s0dMrSfkCWZcnpJESAHaD2%26pid%3DApi&f=1&ipt=6fd7d00711fb7baac8258853415f2a266c09ef5b63d0895805afbc664ca49f43&ipo=images" class="img-fluid rounded mb-3" alt="...">
-                        <p>Transform your fitness journey with personalized AI guidance and seamless workout tracking.</p>
-                    </div>
-                    <div class="col-md-4 text-center">
-                        <img src="https://cdn.dribbble.com/users/3993860/screenshots/12319955/media/1749f54ab1eff26f4f06622a7a4df111.png" class="img-fluid rounded mb-3" alt="...">
-                        <p>Discover the impact of viewing your consistent progress</p>
-                    </div>
-                </div>
-                <% if(!currentUser){ %>
-                <div class="text-center mt-3">
-                    <a href="/register" class="btn btn-primary">Sign Up!</a>
-                    <p class="small text-center text-gray-soft mt-2">Have an account? <a href="/login">Sign In</a></p>
-                </div>
-                <% } %>
-            </div>
-   
-        </div>
+
+<section class="landing-page">
+  <div class="landing-hero">
+    <div class="landing-hero__content">
+      <p class="landing-eyebrow"><i class="fa-solid fa-dumbbell me-2"></i>Your fitness, organized</p>
+      <h1>Build strength.<br><span>Track every win.</span></h1>
+      <p class="landing-lead">Fitness Buddy brings your workouts, progress, and personalized guidance together in one focused place.</p>
+      <div class="landing-actions">
+        <% if (!currentUser) { %>
+          <a href="/register" class="btn btn-primary btn-lg px-4">Start for free <i class="fa-solid fa-arrow-right ms-2"></i></a>
+          <a href="/login" class="btn btn-outline-light btn-lg px-4">Sign in</a>
+        <% } else { %>
+          <a href="/dashboard" class="btn btn-primary btn-lg px-4">Go to dashboard <i class="fa-solid fa-arrow-right ms-2"></i></a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="landing-features container">
+    <div class="text-center landing-intro">
+      <p class="landing-eyebrow text-primary">Everything you need</p>
+      <h2>Train with clarity and confidence</h2>
+      <p>Simple tools that make it easier to stay consistent.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <article class="landing-card h-100">
+          <div class="landing-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+          <h3>Log your workouts</h3>
+          <p>Capture each session and keep your training routine organized in just a few clicks.</p>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="landing-card h-100">
+          <div class="landing-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h3>Get AI guidance</h3>
+          <p>Turn questions into useful next steps with a trainer that is ready whenever you are.</p>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="landing-card h-100">
+          <div class="landing-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>See your progress</h3>
+          <p>Look back on your consistency, celebrate milestones, and keep your momentum going.</p>
+        </article>
+      </div>
+    </div>
+
+    <% if (!currentUser) { %>
+      <p class="landing-signin text-center">Already have an account? <a href="/login">Sign in</a></p>
+    <% } %>
+  </div>
+</section>
