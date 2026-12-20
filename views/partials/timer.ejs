@@ -26,20 +26,21 @@
       render();
       return field.value;
     }
-    toggle.onclick = () => {
-      if (interval) return pause();
+    function start() {
+      if (interval) return;
       started = performance.now();
       interval = setInterval(render, 250);
       toggle.textContent = 'Pause';
-    };
+    }
+    toggle.onclick = () => interval ? pause() : start();
     document.getElementById('resetButton').onclick = () => {
       pause();
       elapsed = 0;
       toggle.textContent = 'Start';
       render();
     };
-    field.form.addEventListener('submit', pause);
+    if (!field.form.hasAttribute('data-review')) field.form.addEventListener('submit', pause);
     render();
-    return { pause };
+    return { pause, start, running: () => !!interval };
   })();
 </script>

@@ -1,0 +1,76 @@
+#workout { max-width: 66rem; margin: auto; }
+#workout .page-heading a { color: var(--muted); padding: .7rem 0; }
+.builder { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 1.5rem; align-items: start; }
+.builder aside { grid-column: 2; grid-row: 1; position: sticky; top: 6rem; }
+.editor { min-width: 0; grid-column: 1; grid-row: 1; }
+.builder .panel { padding: clamp(1rem, 2.2vw, 1.6rem); }
+.builder .session-clock { margin-bottom: 1rem; flex-wrap: nowrap; gap: .2rem; }
+.builder .session-clock .btn { padding-inline: .7rem; }
+.builder .session-clock span { font-size: 1.6rem; }
+.summary dl { margin: 1rem 0 1.4rem; font-variant-numeric: tabular-nums; }
+.summary dl div { display: flex; justify-content: space-between; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.summary dt { font-weight: 500; color: var(--muted); }
+.summary dd { margin: 0; font-weight: 750; }
+#finishButton { width: 100%; }
+#notesPanel summary { padding-top: 1rem; font-weight: 600; }
+#notesPanel summary span, .lift small, #empty, #exercise-list small { color: var(--muted); font-weight: 400; }
+#notes { margin-top: .75rem; }
+.add-area { text-align: center; border: 1px dashed #ababaa; border-radius: 1rem; padding: 1.7rem 1rem; }
+#exercises-container:has(.lift) + .add-area { padding: 0; border: none; }
+#exercises-container:has(.lift) + .add-area button { width: 100%; }
+.lift { margin-bottom: 1rem; }
+.lift header,dialog header,dialog footer,#undoBar { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.lift h3, #review h3 { font-size: 1.3rem; margin: 0; text-transform: capitalize; }
+.lift header { margin-bottom: 1rem; }
+.lift button, dialog header button { background: transparent; border: none; min-height: 44px; color: var(--muted); }
+.remove-lift { font-size: .88rem; font-weight: 650; }
+.lift button:not(:disabled):hover { color: #a52e11; }
+.set-grid { display: grid; grid-template-columns: 2rem 1fr 1fr 44px; gap: .55rem; text-align: center; align-items: center; }
+.headings { color: var(--muted); font-size: .83rem; font-weight: 650; }
+.set { margin-top: .5rem; font-weight: 700; }
+.set input { text-align: center; padding: .5rem; font-variant-numeric: tabular-nums; appearance: textfield; min-width: 0; }
+.set input::-webkit-inner-spin-button { appearance: none; }
+.set input:user-invalid { border-color: #b82c14; }
+.set button:disabled { visibility: hidden; }
+.remove-set, dialog header button { width: 44px; font-size: 1.6rem; }
+.lift .add-set { margin-top: .85rem; width: 100%; background: var(--paper); border-radius: .65rem; color: var(--ink); font-weight: 700; }
+#notice { background: #ffdfd4; padding: 1rem; border-radius: .7rem; }
+#undoBar { margin-block: .5rem; background: var(--ink); color: white; padding: .3rem 1rem; border-radius: 1rem; flex-wrap: wrap; }
+#undoBar button { color: var(--orange); }
+dialog { border: 0; border-radius: 1.3rem; width: min(34rem,94vw); max-height: 88dvh; padding: 1.25rem; color: var(--ink); }
+dialog[open] { display: flex; flex-direction: column; gap: 1rem; }
+dialog::backdrop { background: #0b101499; backdrop-filter: blur(3px); }
+body:has(dialog[open]) { overflow: hidden; }
+dialog h2 { margin: 0; }
+dialog footer { border-top: 1px solid var(--line); padding-top: 1rem; }
+#exercise-list,#workoutDetails { overflow: auto; overscroll-behavior: contain; }
+#exercise-list { height: 47dvh; }
+#exercise-list label { display: flex; align-items: center; padding: .8rem; gap: 1rem; text-transform: capitalize; cursor: pointer; border-radius: .65rem; }
+#exercise-list label:hover { background: var(--paper); }
+#exercise-list label:has(:checked) { background: #ffebe5; }
+#exercise-list input { width: 1.3rem; height: 1.3rem; accent-color: var(--ink); flex: none; }
+#exercise-list small { display: block; }
+#review h4 { text-transform: capitalize; font-size: 1.1rem; margin-top: 1rem; }
+#workoutDetails p { color: var(--muted); white-space: pre-wrap; }
+#workoutDetails div { padding-block: .4rem; border-top: 1px solid var(--line); }
+@media (max-width: 850px) {
+  main.container:has(#workout) { padding-block: 1rem 7rem; }
+  #workout .page-heading { margin-bottom: .8rem; }
+  #workout h1 { font-size: 1.9rem; }
+  .builder,.builder aside { display: block; position: static; }
+  .builder .session-clock { padding: .75rem; }
+  .builder .session-clock > div { width: auto; }
+  .builder .session-clock button { flex: none; padding-inline: .5rem; }
+  .builder .session-clock span { font-size: 1.35rem; }
+  .builder .summary { position: fixed; bottom: 0; inset-inline: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: .5rem; border-radius: 0; padding: .65rem 1rem calc(.65rem + env(safe-area-inset-bottom)); }
+  .summary h2 { display: none; }
+  .summary dl { margin: 0; font-size: .78rem; }
+  .summary dl div { padding: 0; border: none; gap: .7rem; }
+  #finishButton { width: auto; padding-inline: .8rem; }
+  html:has(#workout) { scroll-padding-bottom: 6rem; }
+  body:has(#workout) .footer { display: none; }
+  #workout :is(input,button,textarea) { scroll-margin-block: 6rem 7rem; }
+  .set-grid { grid-template-columns: 1.5rem 1fr 1fr 44px; gap: .3rem; }
+  dialog { padding: .9rem; }
+  dialog footer .btn { padding-inline: .75rem; }
+}
