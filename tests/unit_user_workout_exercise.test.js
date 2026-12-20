@@ -46,10 +46,10 @@ describe("Jest for User Profile Operations", () => {
 
   test("testing passport authenticate for login ", async () => {
     // call passport authenticate method, using the local or google or whatever strategy,
-    user_id = "667ccd047aceba108c25fc10";
-    username = "will";
-    password = "will";
-    email = "will@gmail.com";
+    const { TEST_USERNAME: username, TEST_PASSWORD: password, TEST_EMAIL: email } = process.env;
+    if (!username || !password || !email) {
+      throw new Error("Set TEST_USERNAME, TEST_PASSWORD and TEST_EMAIL for a dedicated test account.");
+    }
     const authenticate_curr = await User.authenticate();
     return authenticate_curr(username, password, function (err, result) {
       if (err) {

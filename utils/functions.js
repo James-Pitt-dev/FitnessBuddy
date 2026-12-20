@@ -5,7 +5,7 @@ const workoutAPI = async function(){
         const options = {
             method: 'GET',
             headers: {
-                'X-RapidAPI-Key': 'a34bd91f76mshd066cdaa2775237p1f279djsn703a2c619030',
+                'X-RapidAPI-Key': process.env.EXERCISEDB_API_KEY,
                 'X-RapidAPI-Host': 'exercisedb.p.rapidapi.com'
             }
         };

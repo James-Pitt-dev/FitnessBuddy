@@ -16,9 +16,13 @@ beforeAll(async () => {
       log: jest.fn()
     };
 
+  const { TEST_USERNAME: username, TEST_PASSWORD: password } = process.env;
+  if (!username || !password) {
+    throw new Error("Set TEST_USERNAME and TEST_PASSWORD for a dedicated test account.");
+  }
   const loginResponse = await agent
     .post('/login')
-    .send({ username: 'Elon', password: 'Elon' })
+    .send({ username, password })
     .expect(302);
 
     expect(loginResponse.headers['set-cookie']).toBeDefined();
