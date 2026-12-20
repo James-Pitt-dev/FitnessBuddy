@@ -72,7 +72,7 @@ const sessionConfig = { //initialize session with some options
 // rate limiter to help prevent abuse since its on open internet
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 20, // limit to 100 requests per windowMs
+    max: 30, // limit to 100 requests per windowMs
     message: "Too many requests. Please try again later."
   });
 
@@ -119,8 +119,8 @@ app.use((err, req, res, next) => {
 })
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-    console.log(`App Connected: ${PORT}`);
+app.listen(PORT, process.env.FITNESS_LOCAL === '1' ? '127.0.0.1' : undefined, () => {
+    console.log(`Fitness Buddy running at http://localhost:${PORT}`);
 });
 
 // exports for integration testing

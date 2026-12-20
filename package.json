@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "cross-env NODE_ENV=test jest --testTimeout=6000 --runInBand --detectOpenHandles --no-cache --forceExit",
-    "start": "node app.js"
+    "start": "node app.js",
+    "local": "node local.js"
   },
   "keywords": [],
   "author": "",
