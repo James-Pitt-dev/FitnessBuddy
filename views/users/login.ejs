@@ -1,35 +1,26 @@
 <% layout('layouts/boilerplate'); %>
-<div class="container py-2">
-    <div class="row d-flex justify-content-center align-items-center">
-      <div class="col-12 col-md-8 col-lg-6 col-xl-5">
-        <div class="card auth" style="border-radius: 1rem;">
-          <div class="card-body p-4 text-center">
-            <div class="mb-md-4 mt-md-2 pb-2">
-              <h2 class="fw-bold mb-2 ">Welcome back</h2>
-              <p class="text-secondary mb-3">Sign in to Fitness Buddy.</p>
-                <form action="/login" method="POST" class="validated-form" novalidate>   
-                    <div class="form-group">    
+<section class="auth">
+  <div class="auth-photo" aria-hidden="true"></div>
+  <div class="auth-content">
+    <p class="kicker">Fitness Buddy</p>
+    <h1>Welcome back</h1>
+    <form action="/login" method="POST" class="validated-form" novalidate>
+                    <div class="form-group">
                         <label class="form-label" for="username">Username</label>
-                        <input class="form-control" type="text" id="username" name="username" required>
+                        <input class="form-control" type="text" autocomplete="username" id="username" name="username" required>
                         <div class="valid-feedback">
                             Looks Good!
                         </div>
                     </div>
-                    <div class="mb-3">    
+                    <div class="mb-3">
                         <label class="form-label" for="password">Password</label>
-                        <input class="form-control" type="password" id="password" name="password" required>
+                        <input class="form-control" type="password" autocomplete="current-password" id="password" name="password" required>
                         <div class="valid-feedback">
                             Looks Good!
                         </div>
                     </div>
-                    <button class="btn btn-primary w-100" type="submit">Log In</button>
+                    <button class="btn btn-primary w-100" type="submit">Sign in</button>
                 </form>
-            </div>
-            <div>
-             <p class="mb-0">Don't have an account? <a href="/register" class="text-secondary fw-bold">Sign Up</a></p>
-           </div>
-         </div>
-       </div>
-     </div>
-   </div>
- </div>
+    <p class="mt-4 mb-0">New here? <a href="/register">Create an account</a></p>
+  </div>
+</section>

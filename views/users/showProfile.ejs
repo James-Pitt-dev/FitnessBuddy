@@ -4,9 +4,10 @@
 
     <div class="show-workout-profile">
         <div class="form-head">
-            <h1 class="text-center">View / Update User Profile</h1>
+            <p class="kicker">Account</p>
+            <h1>Your profile</h1>
         </div>
-        <div class="col-lg-10 offset-lg-1">
+        <div class="panel">
             <form action="/editProfile" method="POST" novalidate class="validated-form">
 
                 <div class="form-row">
@@ -172,53 +173,47 @@
                     <div class="form-group col-md-6">  
                     <h4 class="text-center mb-4">What equipment do you have available?</h4>
                     <div class="list-group">
-                        <div class="d-flex justify-content-between align-items-center list-group-item list-group-item-dark">
+                        <div class="d-flex justify-content-between align-items-center list-group-item ">
                             <div class="d-flex align-items-center">
                                 <span class="me-3">🏋️‍♂️</span>
                                 <span>Full Gym</span>
                             </div>
-                            <input type="checkbox" class="btn-check" name="equipment" id="full-gym" value="full-gym" autocomplete="off" <% if (currentUser.equipment.includes("full-gym")) { %> checked <% } %>>
-                            <label class="btn btn-outline-secondary btn-sm" for="full-gym"><i class="bi bi-check2"></i></label>
+                            <input type="checkbox" class="form-check-input" name="equipment" id="full-gym" aria-label="full-gym" value="full-gym" autocomplete="off" <% if (currentUser.equipment.includes("full-gym")) { %> checked <% } %>>
                         </div>
-                        <div class="d-flex justify-content-between align-items-center list-group-item list-group-item-dark">
+                        <div class="d-flex justify-content-between align-items-center list-group-item ">
                             <div class="d-flex align-items-center">
                                 <span class="me-3">🏋️</span>
                                 <span>Barbells</span>
                             </div>
-                            <input type="checkbox" class="btn-check" name="equipment" id="barbells" value="barbells" autocomplete="off" <% if (currentUser.equipment.includes("barbells")) { %> checked <% } %>>
-                            <label class="btn btn-outline-secondary btn-sm" for="barbells"><i class="bi bi-check2"></i></label>
+                            <input type="checkbox" class="form-check-input" name="equipment" id="barbells" aria-label="barbells" value="barbells" autocomplete="off" <% if (currentUser.equipment.includes("barbells")) { %> checked <% } %>>
                         </div>
-                        <div class="d-flex justify-content-between align-items-center list-group-item list-group-item-dark">
+                        <div class="d-flex justify-content-between align-items-center list-group-item ">
                             <div class="d-flex align-items-center">
                                 <span class="me-3">🏋️</span>
                                 <span>Dumbbells</span>
                             </div>
-                            <input type="checkbox" class="btn-check" name="equipment" id="dumbbells" value="dumbbells" autocomplete="off" <% if (currentUser.equipment.includes("dumbbells")) { %> checked <% } %>>
-                            <label class="btn btn-outline-secondary btn-sm" for="dumbbells"><i class="bi bi-check2"></i></label>
+                            <input type="checkbox" class="form-check-input" name="equipment" id="dumbbells" aria-label="dumbbells" value="dumbbells" autocomplete="off" <% if (currentUser.equipment.includes("dumbbells")) { %> checked <% } %>>
                         </div>
-                        <div class="d-flex justify-content-between align-items-center list-group-item list-group-item-dark">
+                        <div class="d-flex justify-content-between align-items-center list-group-item ">
                             <div class="d-flex align-items-center">
                                 <span class="me-3">🏋️</span>
                                 <span>Kettlebells</span>
                             </div>
-                            <input type="checkbox" class="btn-check" name="equipment" id="kettlebells" value="kettlebells" autocomplete="off" <% if (currentUser.equipment.includes("kettlebells")) { %> checked <% } %>>
-                            <label class="btn btn-outline-secondary btn-sm" for="kettlebells"><i class="bi bi-check2"></i></label>
+                            <input type="checkbox" class="form-check-input" name="equipment" id="kettlebells" aria-label="kettlebells" value="kettlebells" autocomplete="off" <% if (currentUser.equipment.includes("kettlebells")) { %> checked <% } %>>
                         </div>
-                        <div class="d-flex justify-content-between align-items-center list-group-item list-group-item-dark">
+                        <div class="d-flex justify-content-between align-items-center list-group-item ">
                             <div class="d-flex align-items-center">
                                 <span class="me-3">🏋️</span>
                                 <span>Machines</span>
                             </div>
-                            <input type="checkbox" class="btn-check" name="equipment" id="machines" value="machines" autocomplete="off" <% if (currentUser.equipment.includes("machines")) { %> checked <% } %>>
-                            <label class="btn btn-outline-secondary btn-sm" for="machines"><i class="bi bi-check2"></i></label>
+                            <input type="checkbox" class="form-check-input" name="equipment" id="machines" aria-label="machines" value="machines" autocomplete="off" <% if (currentUser.equipment.includes("machines")) { %> checked <% } %>>
                         </div>
-                        <div class="d-flex justify-content-between align-items-center list-group-item list-group-item-dark">
+                        <div class="d-flex justify-content-between align-items-center list-group-item ">
                             <div class="d-flex align-items-center">
                                 <span class="me-3">🤸</span>
                                 <span>Bodyweight</span>
                             </div>
-                            <input type="checkbox" class="btn-check" name="equipment" id="bodyweight" value="bodyweight" autocomplete="off" <% if (currentUser.equipment.includes("bodyweight")) { %> checked <% } %>>
-                            <label class="btn btn-outline-secondary btn-sm" for="bodyweight"><i class="bi bi-check2"></i></label>
+                            <input type="checkbox" class="form-check-input" name="equipment" id="bodyweight" aria-label="bodyweight" value="bodyweight" autocomplete="off" <% if (currentUser.equipment.includes("bodyweight")) { %> checked <% } %>>
                         </div>
                     </div>
                     </div>

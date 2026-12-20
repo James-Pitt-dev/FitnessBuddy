@@ -1,55 +1,49 @@
 <% layout('layouts/boilerplate'); %>
-
-<section class="landing-page">
-  <div class="landing-hero">
-    <div class="landing-hero__content">
-      <p class="landing-eyebrow">Personal training log</p>
-      <h1>Build strength.<br><span>Track every win.</span></h1>
-      <p class="landing-lead">Plan your workouts, log every set, and see how your strength changes over time.</p>
-      <div class="landing-actions">
-        <% if (!currentUser) { %>
-          <a href="/register" class="btn accent btn-lg px-4">Start for free <span aria-hidden="true">&rarr;</span></a>
-          <a href="/login" class="btn btn-outline-light btn-lg px-4">Sign in</a>
-        <% } else { %>
-          <a href="/dashboard" class="btn accent btn-lg px-4">Go to dashboard <span aria-hidden="true">&rarr;</span></a>
-        <% } %>
+<section class="hero">
+  <img class="hero-photo" src="/curl.jpg" alt="" fetchpriority="high">
+  <div class="container hero-inner">
+    <div class="pitch">
+      <p class="kicker">Strength training &amp; workout tracker</p>
+      <h1>Every rep<br><em>counts.</em></h1>
+      <p>Log your lifts, follow your progress, and get a training plan built around your goals.</p>
+      <div class="hero-actions">
+        <a class="btn accent" href="<%= currentUser ? '/workouts/new' : '/register' %>"><%= currentUser ? 'Start a workout' : 'Start for free' %> <span aria-hidden="true">→</span></a>
+        <a class="tour" href="#features">Explore features <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-  </div>
-
-  <div class="landing-features">
-    <div class="landing-intro">
-
-      <h2>Your training toolkit</h2>
-
-    </div>
-
-    <div class="row g-4">
-      <div class="col-md-4">
-        <article class="landing-card h-100">
-          <div class="landing-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5v16h14V5h-4 M9 3h6v4H9z M8 14l3 3 5-6"/></svg></div>
-          <h3>Log your workouts</h3>
-          <p>Save your routine and record weights, reps, and time as you train.</p>
-        </article>
-      </div>
-      <div class="col-md-4">
-        <article class="landing-card h-100">
-          <div class="landing-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 4 M18 2v6 M15 5h6 M19 16v5 M16.5 18.5h5"/></svg></div>
-          <h3>Get AI guidance</h3>
-          <p>Ask the AI trainer for a workout plan or help choosing an exercise.</p>
-        </article>
-      </div>
-      <div class="col-md-4">
-        <article class="landing-card h-100">
-          <div class="landing-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M6 15l5-6 4 3 6-8"/></svg></div>
-          <h3>See your progress</h3>
-          <p>Compare recent sessions and chart your progress for each exercise.</p>
-        </article>
-      </div>
-    </div>
-
-    <% if (!currentUser) { %>
-      <p class="landing-signin text-center">Already have an account? <a href="/login">Sign in</a></p>
-    <% } %>
+    <section class="demo" id="preview" aria-labelledby="demo-title">
+      <div class="demo-top"><span>Workout demo</span><output aria-live="polite">2 / 3 sets</output></div>
+      <h2 id="demo-title">Barbell curl</h2>
+      <div class="demo-line"><span>Set</span><span>Lb</span><span>Reps</span><span>Done</span></div>
+      <% for (let i = 1; i <= 3; i++) { %>
+        <label class="demo-line">
+          <span><%= i %></span><span>45</span><span><%= i === 3 ? 8 : 10 %></span>
+          <input type="checkbox" aria-label="Complete set <%= i %>" <%= i < 3 ? 'checked' : '' %>>
+        </label>
+      <% } %>
+      <p>Try it · Tap a set to mark it complete</p>
+    </section>
   </div>
 </section>
+<section class="container features" id="features" aria-label="Features">
+  <% const features = [
+    ['M3 9v6m4-9v12m10-12v12m4-9v6M7 12h10', 'Workout log', 'Record sets, reps, and weights. Repeat a past session in a few taps.', '/workouts/index'],
+    ['M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5', 'Progress charts', 'See how often you train and compare lifts from one session to the next.', '/dashboard'],
+    ['M4 4h16v13H9l-5 4zM8 9h8m-8 4h5', 'AI trainer', 'Ask for a routine that fits your schedule, equipment, and experience.', '/ai-trainer/chat']
+  ]; %>
+  <% features.forEach(([path,title,description,href],i) => { %>
+    <a href="<%= currentUser ? href : '/register' %>" <%- i === 2 ? 'id="trainer"' : '' %>>
+      <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="<%= path %>"/></svg>
+      <h2><%= title %> <span aria-hidden="true">↗</span></h2>
+      <p><%= description %></p>
+    </a>
+  <% }) %>
+</section>
+<script>
+  const demo = document.querySelector('.demo');
+  demo.addEventListener('change', () => {
+    const done = demo.querySelectorAll(':checked').length;
+    demo.querySelector('output').textContent = done === 3 ? 'All sets complete' : done + ' / 3 sets';
+    demo.querySelector('p').textContent = done === 3 ? 'Nice work! Tap a set to undo.' : 'Demo only · Changes are not saved';
+  });
+</script>

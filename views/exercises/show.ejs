@@ -1,17 +1,22 @@
 <% layout('layouts/boilerplate') %>
-<!-- {"bodyPart", "equipment", "gifUrl", "id", "name", "target", "secondaryMuscles", "instructions"} -->
-<div class="card mb-3">
-        <!-- section to display the gifUrl image  -->
-        <img src="<%= workout.gifUrl %>" class="card-img-top d-block w-100" alt="<%= workout.name %> demonstration">
-
-    <div class="card-body">
-      <h5 class="card-title"><%= workout.name %></h5>
-      <p class="card-text"><%= workout.instructions %></p>
-    </div>
-    <ul class="list-group list-group-flush">
-      <li class="list-group-item text-muted"><%= workout.bodyPart %></li>
-      <li class="list-group-item">Target: <%= workout.target %></li>
-      <li class="list-group-item">Secondary Muscle: <%= workout.secondaryMuscles %></li>
-      <li class="list-group-item">Equipment: <%= workout.equipment %></li>
-    </ul>
-</div>
+<a href="/exercises">← Exercise library</a>
+<article class="panel movement mt-4">
+  <div>
+    <p class="kicker"><%= workout.bodyPart %></p>
+    <h1 class="text-capitalize"><%= workout.name %></h1>
+    <p><strong>Equipment</strong> · <%= workout.equipment %></p>
+    <p><strong>Target</strong> · <%= workout.target %></p>
+    <% if (workout.secondaryMuscles?.length) { %>
+      <p><strong>Also works</strong> · <%= workout.secondaryMuscles.join(', ') %></p>
+    <% } %>
+    <% if (workout.instructions?.length) { %>
+      <h2 class="mt-4">How to do it</h2>
+      <ol>
+        <% for (const step of workout.instructions) { %><li><%= step %></li><% } %>
+      </ol>
+    <% } %>
+  </div>
+  <% if (workout.gifUrl) { %>
+    <img src="<%= workout.gifUrl %>" class="card-img-top" alt="<%= workout.name %> demonstration" onerror="this.hidden=true">
+  <% } %>
+</article>

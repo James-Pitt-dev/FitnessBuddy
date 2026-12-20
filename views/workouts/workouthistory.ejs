@@ -1,13 +1,17 @@
 <% layout('layouts/boilerplate') %>
 
-<h1 class="text-center">All Workouts</h1>
+<header class="page-heading">
+  <h1>Workout history</h1>
+  <a class="btn btn-primary" href="/workouts/new">+ New workout</a>
+</header>
+<% if (!workouts.length) { %><p>Your completed sessions will appear here.</p><% } %>
 <form action="/viewWorkouts" method="POST" novalidate class="validated-form">
     <div class="row row-cols-lg-2 g-2 g-lg-3 mb-2">
     <% for (let workout of workouts) { %>
-        <div class="col-md-8">
+        <div class="col-md-6">
         <div class="card mb-2 shadow-lg" style="min-height: 20rem;">
-                    <div class="card-body p-2">
-                        <h5 class="card-title text-bold">Title: <%= workout.title %></h5>
+                    <div class="card-body">
+                        <h5 class="card-title text-bold"><%= workout.title %></h5>
                         <p class="card-text text-muted">Date: <%= workout.date.toDateString() %></p>
                         <p class="card-text text-muted">Timer: <%= workout.elapsedTime %></p>
                         <p class="card-text text-muted">Notes: <%= workout.notes %></p>
@@ -19,7 +23,7 @@
                         </ul>
                         <button type="button" class="btn btn-primary mt-3 view-workout" data-id="<%= workout._id %>">View</button>
                         <a class="btn btn-secondary mt-3" href="/workouts/view/<%= workout._id %>">Update</a>
-                        <a class="btn btn-danger mt-3" href="/workouts/delete/<%= workout._id %>">Delete</a>
+                        <a class="btn btn-outline-danger mt-3" href="/workouts/delete/<%= workout._id %>">Delete</a>
                     </div>
                 </div>
             

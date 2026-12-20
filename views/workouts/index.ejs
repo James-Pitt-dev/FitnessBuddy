@@ -1,16 +1,15 @@
 <% layout('layouts/boilerplate'); %>
-<h1 class="text-center">Start Workout</h1>
-<div class="d-flex justify-content-center mb-2">
-   
-    <a class="btn btn-primary text-center"  href="/workouts/new" > Start an Empty Workout</a>
-    </div>
-<h2 class="text-center mb-2">Choose Template</h2>
+<header class="page-heading">
+  <h1>Workout templates</h1>
+  <a class="btn btn-primary" href="/workouts/new">+ New workout</a>
+</header>
+<p><%= workouts.length ? 'Repeat a previous workout or start fresh.' : 'Log a workout to save your first template.' %></p>
 <form action="/viewWorkouts" method="POST" novalidate class="validated-form">
     <div class="row row-cols-lg-3 g-2 g-lg-3 mb-2" >
         
     <% for (let workout of workouts) { %>
         <div class="col-md-6">
-        <div class="card shadow-lg" style="min-height: 18rem;">
+        <div class="card h-100 template">
                     <div class="card-body">
                         <h5 class="card-title text-bold"><%= workout.title %></h5>
                         <p class="card-text text-muted">Date: <%= workout.date.toDateString() %></p>
@@ -20,7 +19,7 @@
                                 <li><%= workout.exercises[i].exercise.name %></li>
                             <% } %>
                         </ul>
-                        <button type="button" class="btn btn-primary mt-3 do-workout-again" data-id="<%= workout._id %>">Do This Workout Again</button>
+                        <button type="button" class="btn btn-primary mt-3 do-workout-again" data-id="<%= workout._id %>">Repeat workout</button>
                     </div>
                 </div>
             </div>

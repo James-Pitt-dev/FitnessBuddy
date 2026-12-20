@@ -3,50 +3,40 @@
 
 <div class="row">
 
-  <h1 class="text-center">Create a New Workout</h1>
-  
-  <div class="col-md-6 offset-md-3" >
-   
-  
+  <h1 class="text-center">New workout</h1>
+
+  <div class="session-panel" >
+
+
     <form action="/workouts/new" method="POST" novalidate class="validated-form">
 
-      <div class="mb-3 text-center">
-        <!--- <input class="form-control" type="number" id="timer" name="workout[timer]" placeholder="60"> 
-           <div class="valid-feedback">Looks Good!</div>--->
-        
-           <div class=""  >Timer: 
-            <span class=" stopwatch display-7" type="string" id="time">00:00:00</span>
-           <button type="button" class="timer-control" id="resetButton" aria-label="Reset timer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6 M20 11a8 8 0 1 0-2 7"/></svg></button>
-           <button type="button" class="timer-control" id="startButton" aria-label="Start or pause timer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16l10-8z M19 5v14"/></svg></button>
-          </div>
-           <!-- <button class="btn btn-warning btn-lg" id="resetButton">Reset</button> -->
-       </div>
-
-      
+      <%- include('../partials/timer', { duration: '00:00:00' }) %>
       <div class="mb-3">
+        <label class="form-label" for="title">Workout name</label>
         <input class="form-control" type="text" id="title" name="workout[title]" placeholder="Name your workout" required>
         <div class="valid-feedback">Looks Good!</div>
       </div>
       <div class="mb-3">
+        <label class="form-label" for="notes">Notes (optional)</label>
         <textarea class="form-control" id="notes" name="workout[notes]" placeholder="Add notes to help your workout"></textarea>
         <div class="valid-feedback">Looks Good!</div>
       </div>
-      
+
 
       <div id="exercises-container"></div>
 
-      <div class="mb-3 mt-4 d-grid col-md-5">
-        <button type="button" class="btn btn-primary btn-lg" id="add-exercise">Add Exercise</button>
+      <div class="mb-3 mt-4 d-grid">
+        <button type="button" class="btn btn-outline-dark" id="add-exercise">+ Add exercise</button>
       </div>
       <div class="row row-cols-lg-2">
       <div class="mb-3 d-grid col-md-6">
-        <button class="btn btn-success btn-lg" id="finishButton" >Finish Workout</button>
+        <button class="btn btn-success btn-lg" id="finishButton" >Finish workout</button>
       </div>
 
       <div class="mb-3 d-grid col-md-6">
-        <button type="button" class="btn btn-outline-danger btn-lg" onclick="window.location='/workouts/index'">Cancel</button>
-        
-        <input type="hidden" name="workout[elapsedTime]" id="elapsedTime" value="00:00:00">
+        <button type="button" class="btn btn-link" onclick="window.location='/workouts/index'">Cancel</button>
+
+
       </div>
     </div>
     </form>
@@ -129,7 +119,7 @@
                                 <label for="weight">Weight</label>
                                 <input class="form-control" type="number" name="workout[exercises][${exerciseIndex}][sets][${setIndex}][weight]" value="${set.weight}" placeholder="0">
                               </div>
-                                
+
                         ${setIndex === 0 ? `
                 <div class="col-md-3">
                   <label for="previousWeight">Previous</label>
@@ -149,7 +139,7 @@
                              <div class="col"><h4>${workoutExercise.exercise.name}</h4></div>
                              <div class="col"></div>
                               <div class="col"><button type="button" class="btn btn-outline-danger btn-sm mt-3 delete-exercise-button" aria-label="Close">&times;</button></div>
-                            
+
                           </div>
                           <input type="hidden" name="workout[exercises][${exerciseIndex}][exercise]" value="${workoutExercise.exercise._id}">
                           <div class="sets-container">
@@ -234,7 +224,7 @@
           <div class="col"></div>
           <div class="col"><button type="button" class="btn btn-outline-danger btn-sm mt-3 delete-exercise-button" aria-label="Close">&times;</button></div>
         </div>
-      
+
       <input type="hidden" name="workout[exercises][${exerciseIndex}][exercise]" value="${exerciseId}">
       <div class="sets-container">
         <div class="row row-cols-mb-3  mt-5 set">
@@ -253,14 +243,14 @@
           </div>
         </div>
       </div>
-      
+
       <button type="button" class="btn btn-secondary mt-2 add-set" data-index="${exerciseIndex}">+ Add Set</button>
       <hr>
       </div>
     `;
 
     container.appendChild(exerciseDiv);
-   
+
 
     // Fetch previous weight for the first set
     fetch(`/workouts/previousWeight/${exerciseId}`)
@@ -282,9 +272,9 @@
 
   function addSetToExercise(exerciseIndex) {
     const setsContainer = document.querySelector(`.exercise:nth-child(${exerciseIndex + 1}) .sets-container`);
-   
+
     const setCount = setsContainer.querySelectorAll('.set').length;
-    
+
     const lastSet = setsContainer.querySelectorAll('.set')[setCount - 1];
     const lastWeight = lastSet ? lastSet.querySelector('input[name*="[weight]"]').value : 0;
     const lastRep = lastSet ? lastSet.querySelector('input[name*="[reps]"]').value : 0;
@@ -303,7 +293,7 @@
         <label for="weight">Weight</label>
         <input class="form-control" type="number" name="workout[exercises][${exerciseIndex}][sets][${setCount}][weight]" placeholder="${lastWeight}">
       </div>
-      
+
 
       <div class="col">
         <button type="button" class="btn btn-outline-danger mt-2 btn-sm delete-set-button  " aria-label="Close">&times;</button>
@@ -364,57 +354,11 @@
     });
   }
 
-  
-  let timer;
-  let elapsedTime = 0;
-  let isRunning = false;
-  let formattedTime = '00:00:00';
-
-  function formatTime(ms) {
-      let totalSeconds = Math.floor(ms / 1000);
-      let hours = Math.floor(totalSeconds / 3600);
-      let minutes = Math.floor((totalSeconds % 3600) / 60);
-      let seconds = totalSeconds % 60;
-
-      return ` ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-  }
-
-  function startStopwatch() {
-      if (!isRunning) {
-          isRunning = true;
-          const startTime = Date.now() - elapsedTime;
-          timer = setInterval(() => {
-              elapsedTime = Date.now() - startTime;
-              formattedTime = formatTime(elapsedTime);
-              document.getElementById('time').textContent = formattedTime;
-          }, 1000);
-      }
-  }
-
-  function stopStopwatch() {
-      if (isRunning) {
-          isRunning = false;
-          clearInterval(timer);
-      }
-  }
-
-  function resetStopwatch() {
-      stopStopwatch();
-      elapsedTime = 0;
-      formattedTime =  '00:00:00';
-      document.getElementById('time').textContent = formattedTime;
-  }
-
-  document.getElementById('startButton').addEventListener('click', function () {
-      startStopwatch();
-  });
-  document.getElementById('resetButton').addEventListener('click', resetStopwatch);
 
   document.getElementById('finishButton').addEventListener('click', function (event) {
     event.preventDefault(); // Prevent the default form submission
 
-    stopStopwatch();
-    document.getElementById('elapsedTime').value = formattedTime; // Set the hidden input value to the formatted time
+    const formattedTime = sessionClock.pause();
 
     // Collect workout details
     const title = document.getElementById('title').value;
@@ -428,25 +372,25 @@
         <p><strong>Elapsed Time:</strong> ${formattedTime}</p>
         <div><strong>Exercises:</strong>
             <ul>`;
-    
+
     exercises.forEach((exerciseDiv, exerciseIndex) => {
         const exerciseName = exerciseDiv.querySelector('h4').textContent;
         workoutDetailsHtml += `<li>${exerciseName}
             <ul>`;
-        
+
         const sets = exerciseDiv.querySelectorAll('.set');
         sets.forEach((setDiv, setIndex) => {
             const reps = setDiv.querySelector('input[name*="[reps]"]').value;
             const weight = setDiv.querySelector('input[name*="[weight]"]').value;
             workoutDetailsHtml += `<li>Set ${setIndex + 1}: ${reps} reps, ${weight} lbs</li>`;
         });
-        
+
         workoutDetailsHtml += `</ul>
         </li>`;
     });
 
     workoutDetailsHtml += `</ul></div>`;
-    
+
     document.getElementById('workoutDetails').innerHTML = workoutDetailsHtml;
 
     // Show the congratulations modal

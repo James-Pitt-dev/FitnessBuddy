@@ -1,47 +1,53 @@
- <!-- dark with data-bs, sticky-top -->
- <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top" data-bs-theme="dark"> 
-    <div class="container">
-      <a class="navbar-brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Fitness Buddy</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-
-        <div class="navbar-nav mx-auto">
-        <div class="navbar-nav">
+<nav class="navbar navbar-expand-lg sticky-top" data-bs-theme="dark" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <svg width="38" height="32" viewBox="0 0 38 32" aria-hidden="true" fill="currentColor">
+        <path d="M0 30 12 2h26l-3 7H17l-2 5h14l-3 7H12l-4 9zm14 0 3-6h8l-3 6z"/>
+      </svg>Fitness Buddy
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navigation">
+      <div class="navbar-nav mx-auto">
+        <% if (currentUser) { %>
           <a class="nav-link" href="/dashboard">Dashboard</a>
-          <a class="nav-link" href="/showProfile">Profile</a>
+          <div class="dropdown">
+            <button class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Workouts</button>
+            <div class="dropdown-menu">
+              <a class="dropdown-item" href="/workouts/new">New workout</a>
+              <a class="dropdown-item" href="/workouts/index">Templates</a>
+              <a class="dropdown-item" href="/workouts/workouthistory">Workout history</a>
+            </div>
+          </div>
           <a class="nav-link" href="/exercises">Exercises</a>
           <div class="dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-             Workouts
-            </a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="/workouts/new">New Workout</a></li>
-              <li><a class="dropdown-item" href="/workouts/index">Start a workout</a></li>
-              <li><a class="dropdown-item" href="/workouts/workouthistory">Workout History</a></li>
-            </ul>
+            <button class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">AI trainer</button>
+            <div class="dropdown-menu">
+              <a class="dropdown-item" href="/ai-trainer/chat">Chat with trainer</a>
+              <a class="dropdown-item" href="/ai-trainer/chathistory">Chat history</a>
+            </div>
           </div>
-          <div class="dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              Chat
-            </a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="/ai-trainer/chat">AI Chat</a></li>
-              <li><a class="dropdown-item" href="/ai-trainer/chathistory">Chat History</a></li>
-            </ul>
-          </div>
-        </div>
-</div>
-      <div class="navbar-nav ms-auto">
-        <% if(!currentUser){ %>
-        <a href="/login" class="nav-link">Log In</a>
-        <a href="/register" class="btn accent"> Register </a>
+          <a class="nav-link" href="/showProfile">Profile</a>
+        <% } else { %>
+          <a class="nav-link" href="/#features">Features</a>
+          <a class="nav-link" href="/#preview">Workout demo</a>
+          <a class="nav-link" href="/#trainer">AI trainer</a>
         <% } %>
-        <% if(currentUser){ %>
-        <a href="/logout" class="nav-link">Log Out</a>
+      </div>
+      <div class="navbar-nav">
+        <% if (currentUser) { %>
+          <a href="/logout" class="nav-link">Sign out</a>
+        <% } else { %>
+          <a href="/login" class="nav-link">Sign in</a>
+          <a href="/register" class="btn accent">Get started <span aria-hidden="true">↗</span></a>
         <% } %>
       </div>
     </div>
   </div>
 </nav>
+<script>
+  for (const link of document.querySelectorAll('#navigation a')) {
+    if (link.pathname === location.pathname && !link.hash) link.setAttribute('aria-current', 'page');
+  }
+</script>

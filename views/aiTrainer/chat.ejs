@@ -2,28 +2,20 @@
 
 <div class="container d-flex flex-column conversation">
     <div class="chat-box flex-grow-1 overflo" id="chatBox">
-        <% if(pastMessages.length == 0) { %>
-            <div class="row m-2">
-                <div class="col-md-8 offset-md-2">
-                    <div class="d-flex justify-content-start">
-                        <div class="card border-dark mb-3" style="width: 100%;">
-                            <div class="card-header text-primary-emphasis bg-primary-subtle border border-primary-subtle">AI Trainer</div>
-                            <div class="card-body">
-                                <p class="card-text">Hello! I am Fitness Buddy, your personal AI Trainer. Here's what you can do:</p>
-                                <ul>
-                                    <li>Ask for personalized workout plans.</li>
-                                    <li>Get advice on fitness, health, and nutrition.</li>
-                                    <li>Inquire about exercises targeting specific muscle groups.</li>
-                                    <li>Receive recommendations based on your profile and past workouts.</li>
-                                    <li>Ask for a summary of your recent workouts or chats with me.</li>
-                                </ul>
-                                <p class="card-text">How can I assist you in achieving your fitness goals today?</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <% if (!pastMessages.length) { %>
+          <section class="chat-intro">
+            <p class="kicker">AI trainer</p>
+            <h1>What are we training today?</h1>
+            <p>Choose a question to edit or write your own.</p>
+            <% for (const prompt of [
+              'Plan a 30-minute workout with my equipment.',
+              'How can I improve my squat technique?',
+              'Summarize my recent workouts.'
+            ]) { %>
+              <button type="button" class="prompt"><%= prompt %><span aria-hidden="true">↗</span></button>
             <% } %>
+          </section>
+        <% } %>
         <% for(let msg of pastMessages){ %>
         <div class="row m-2">
             <div class="col-md-8 offset-md-2">
@@ -56,6 +48,7 @@
         <% } %>
     </div>
 
+    <p role="status" id="chatStatus" class="text-center mb-1"></p>
     <form id="chatForm" novalidate class="validated-form">
         <div class="container mb-1">
             <div class="row justify-content-center">
@@ -75,10 +68,23 @@
 
 <script>
  const chatForm = document.querySelector('#chatForm');
+ const composer = document.getElementById('userChat');
+ const send = chatForm.querySelector('button');
+ const statusLine = document.getElementById('chatStatus');
+ document.querySelectorAll('.prompt').forEach(button => {
+    button.onclick = () => {
+      composer.value = button.firstChild.textContent;
+      composer.focus();
+    };
+ });
  
  chatForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const userChat = document.getElementById('userChat').value;
+    const userChat = composer.value.trim();
+    if (!userChat || send.disabled) return;
+    send.disabled = true;
+    composer.readOnly = true;
+    statusLine.textContent = 'Waiting for your trainer…';
     try {
         const response = await fetch('/ai-trainer/chat', {
             headers: {
@@ -89,7 +95,9 @@
         });
 
         const chatHistory = await response.json();
-        if(response.ok) {
+        if (!response.ok) throw new Error('Chat failed');
+        statusLine.textContent = '';
+        document.querySelector('.chat-intro')?.remove();
             const chatBox = document.getElementById('chatBox');
             const userMessageDiv = document.createElement('div');
             userMessageDiv.classList.add('bg-gray');
@@ -126,9 +134,11 @@
             chatBox.appendChild(trainerMessageDiv);    
             document.getElementById('userChat').value = '';
             chatBox.scrollTop = chatBox.scrollHeight; // Scroll to the bottom
-        }    
-    } catch(e) { 
-        console.log(e);
+    } catch {
+        statusLine.textContent = 'Could not send your message. Please try again.';
+    } finally {
+        send.disabled = false;
+        composer.readOnly = false;
     }
  });
 </script>

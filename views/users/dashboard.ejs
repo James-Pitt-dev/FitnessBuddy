@@ -1,95 +1,46 @@
 <% layout('layouts/boilerplate') %>
-
-<div class="container mt-2">
-  <h2 class="mb-4">Hello, <%= name %>!</h2>
-  <div class="row g-3 metrics">
-      <div class="col-md-4">
-          <div class="card bg-blue-1 h-100 text-white">
-              <div class="card-body " >
-                  
-                  <p class="card-text"><strong>Current Weight:</strong> <%= currentWeight %> lbs</p>
-                  <p class="card-text"><strong>Goal Weight:</strong> <%= goalWeight %> lbs</p>
-                  <p class="card-text"><strong>Only</strong> <%= weightDifference %> lbs away from your Goal</p>
-                  
-              </div>
-          </div>
-      </div>
-    <div class="col-md-4">
-      <div class="card bg-blue-2 h-100 text-white">
-        <div class="card-body">
-          <h3>Total Workouts</h3>
-          <p class="display-4"><%= totalWorkouts %></p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card bg-blue-3 h-100 text-white" >
-        <div class="card-body">
-          <h4>Total Time Spent</h4>
-          <p class="display-7"><%= Math.floor(totalTimeSpent / 3600) %>h <%= Math.floor((totalTimeSpent % 3600) / 60) %>m</p>
-        </div>
-      </div>
-    </div>
+<header class="page-heading">
+  <div>
+    <p class="kicker">Training overview</p>
+    <h1>Hi, <%= name %></h1>
   </div>
-
-  <h2 class="text-center mt-5">Recent Workouts</h2>
-  <% if (!recentWorkouts.length) { %><p class="text-center"><a href="/workouts/new">Log your first workout</a></p><% } %>
-  <div class="row">
+  <a class="btn btn-primary" href="/workouts/new">+ New workout</a>
+</header>
+<dl class="metrics">
+  <div><dt>Workouts</dt><dd><%= totalWorkouts %></dd></div>
+  <div><dt>Time trained</dt><dd><%= Math.floor(totalTimeSpent / 3600) %><small>h</small> <%= Math.floor(totalTimeSpent % 3600 / 60) %><small>m</small></dd></div>
+  <div><dt>Current weight</dt><dd><%= currentWeight %> <small>lb</small></dd></div>
+  <div><dt>Goal weight</dt><dd><%= goalWeight %> <small>lb</small></dd><span><%= weightDifference %> lb from goal</span></div>
+</dl>
+<div class="overview">
+  <section class="panel">
+    <h2>Weekly workouts</h2>
+    <div class="chart-frame"><canvas id="workoutChart" aria-label="Workouts per week" role="img"></canvas></div>
+  </section>
+  <section class="panel">
+    <div class="panel-title"><h2>Recent workouts</h2><a href="/workouts/workouthistory">History →</a></div>
+    <% if (!recentWorkouts.length) { %><p>Your first session will appear here.</p><a href="/workouts/new">Log a workout</a><% } %>
     <% recentWorkouts.forEach(workout => { %>
-          <div class="col-md-6 col-lg-4 mb-3">
-              <div class="card h-100">
-                  <div class="card-body ">
-                      <h5 class="card-title"><%= workout.title %> - <%= workout.date.toLocaleDateString() %></h5>
-                   
-                      <ul>
-                        <% workout.exercises.forEach(exercise => { %>
-                          <li><%= exercise.exercise.name %>: <%= exercise.sets.length %> sets</li>
-                        <% }) %>
-                      </ul>
-                  </div>
-              </div>
-          </div>
-      <% }) %>
-    
-  </div>
-
-  <div class="container mt-2">
-  <div class="row align-items-center">
-  <h3 class="text-center mb-4 mt-4">Progress Charts</h3> 
-    <div class="col col-md-6 col-sm-12   offset-md-3" >
-       <canvas id="workoutChart" width="600" height="400" class="shadow-lg"></canvas>
-    </div> 
-  </div>
+      <details>
+        <summary><strong><%= workout.title %></strong> · <%= workout.date.toLocaleDateString() %></summary>
+        <ul>
+          <% workout.exercises.forEach(item => { %>
+            <li><%= item.exercise.name %> · <%= item.sets.length %> sets</li>
+          <% }) %>
+        </ul>
+      </details>
+    <% }) %>
+  </section>
 </div>
-
-<div class="row ">
-  <div class="col-md-6 col-sm-8 offset-md-3">
-    <div class="container mt-2">
-      <h2 class="text-center mt-5">Search Exercise Progress Charts</h2>
-      <div class="search-container ">
-        <input type="text" id="exerciseSearchInput" aria-label="Exercise name" placeholder="Search for an exercise..." class="form-control mb-3 shadow-lg">
-        <button id="searchButton" class="btn btn-primary mb-3 text-center">Search</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<div class="container mt-2">
-  <div class="row align-items-center">
-    <div class="col col-md-6 col-sm-12 offset-md-3 ">
-      <h3 class="text-center">Track Your Progress </h3>
-      <div id="dashboard-exercises" class="list-group">
-
-        <!-- Dashboard exercises will be appended here -->
-     
-    </div>
-  </div>
-</div>
-</div>
-
-
-
+<section class="panel mt-3">
+  <h2>Exercise progress</h2>
+  <p>Find a lift to see your weight history or pin it to this dashboard.</p>
+  <form class="search-container d-flex gap-2 mb-3" role="search">
+    <input type="search" required minlength="2" id="exerciseSearchInput" aria-label="Exercise name" placeholder="Search exercises" class="form-control">
+    <button id="searchButton" class="btn btn-primary">Search</button>
+  </form>
+  <div id="dashboard-exercises"></div>
+</section>
 <!-- Modal -->
 <div class="modal fade" id="exerciseModal" tabindex="-1" aria-labelledby="exerciseModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg">
@@ -142,34 +93,18 @@
     options: {
       maintainAspectRatio: false,
       responsive: true,
-        backgroundColor: [
-            'rgba(255, 99, 132, 0.2)',  // Bar 1
-            'rgba(54, 162, 235, 0.2)',  // Bar 2
-            'rgba(255, 206, 86, 0.2)',  // Bar 3
-            'rgba(75, 192, 192, 0.2)',  // Bar 4
-            'rgba(153, 102, 255, 0.2)', // Bar 5
-            'rgba(255, 159, 64, 0.2)'   // Bar 6
-        ],
-        borderWidth: 1,
-        borderColor: 'black',
-
-    plugins: {
-    title: {
-      display: true,
-      text: 'Number of Workouts per Week',
-      font: {
-        size: 25
-      }
-    },
-  },  legend: {
-    display: true,
-    position: 'top'
-  }
+      backgroundColor: '#ff6136',
+      borderRadius: 6,
+      maxBarThickness: 44,
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, ticks: { precision: 0 } }
+      },
+      plugins: { legend: { display: false } }
     }
-    
- });
+  });
  displayDashboardExercises();
-    document.getElementById('searchButton').addEventListener('click', performSearch);
+    document.querySelector('.search-container').addEventListener('submit', event => { event.preventDefault(); performSearch(); });
   
 });
 
@@ -178,21 +113,22 @@ function performSearch() {
             exerciseProgressChart.destroy();
             progressChartCreated = false;
         } 
-        const query = document.getElementById('exerciseSearchInput').value;
+        const query = document.getElementById('exerciseSearchInput').value.trim();
         if (query.length < 2) {
             document.getElementById('suggestions').innerHTML = '';
-            document.getElementById('message').style.display = 'none';
+            document.getElementById('exerciseSearchInput').focus();
             return;
         }
         
-        fetch(`/searchexercises/${query}`)
+        fetch(`/searchexercises/${encodeURIComponent(query)}`)
             .then(response => response.json())
             .then(exercises => {
                 const suggestionsContainer = document.getElementById('suggestions');
                 suggestionsContainer.innerHTML = '';
           
                 exercises.forEach(exercise => {
-                    const suggestionItem = document.createElement('div');
+                    const suggestionItem = document.createElement('button');
+                    suggestionItem.type = 'button';
                     suggestionItem.classList.add('list-group-item', 'list-group-item-action');
                     suggestionItem.textContent = exercise.name;
                     suggestionItem.addEventListener('click', function() {

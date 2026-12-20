@@ -1,18 +1,44 @@
 <% layout('layouts/boilerplate') %>
+<p class="kicker">Movement guide</p>
 <h1>Exercise library</h1>
-<form class="d-flex gap-2 my-4" role="search" action="/exercises/search" method="post">
-  <input class="form-control" type="search" name="search" id="search" placeholder="Search exercises" aria-label="Search exercises">
+<form class="catalog-search" role="search" action="/exercises/search" method="post">
+  <input class="form-control" type="search" name="search" id="search" placeholder="Search by exercise name" aria-label="Search by exercise name">
   <button class="btn btn-primary" type="submit">Search</button>
 </form>
-<% if (!workouts.length) { %><p>No exercises found. <a href="/exercises">Show all exercises</a></p><% } %>
+<div class="catalog-options">
+  <select class="form-select" id="region" aria-label="Filter results by body part">
+    <option value="">All body parts</option>
+    <% for (const region of [...new Set(workouts.map(w => w.bodyPart).filter(Boolean))].sort()) { %>
+      <option value="<%= region %>"><%= region %></option>
+    <% } %>
+  </select>
+  <output id="count"><%= workouts.length %> results</output>
+  <a href="/exercises">Reset</a>
+</div>
+<% if (!workouts.length) { %><p>No exercises found. Try a shorter name.</p><% } %>
 <div class="library">
   <% for (const workout of workouts) { %>
-    <a class="card" href="/exercises/<%= workout.id %>">
-      <img src="<%= workout.gifUrl %>" alt="" loading="lazy">
+    <a class="card" href="/exercises/<%= workout.id %>" data-region="<%= workout.bodyPart %>">
+      <% if (workout.gifUrl) { %>
+        <img src="<%= workout.gifUrl %>" alt="" loading="lazy" onerror="this.hidden=true">
+      <% } %>
       <div class="card-body">
         <small><%= workout.bodyPart %></small>
-        <h2 class="h5 mt-2"><%= workout.name %></h2>
+        <h2 class="h5 my-2"><%= workout.name %></h2>
+        <span><%= workout.equipment %></span>
       </div>
+      <span class="library-arrow" aria-hidden="true">↗</span>
     </a>
   <% } %>
 </div>
+<script>
+  document.getElementById('region').addEventListener('change', event => {
+    let visible = 0;
+    const region = event.target.value;
+    for (const link of document.querySelectorAll('.library a')) {
+      link.hidden = !!region && link.dataset.region !== region;
+      if (!link.hidden) visible++;
+    }
+    document.getElementById('count').textContent = visible + (visible === 1 ? ' result' : ' results');
+  });
+</script>

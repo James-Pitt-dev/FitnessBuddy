@@ -1,8 +1,8 @@
 <% layout('layouts/boilerplate') %>
     <!-- https://getbootstrap.com/docs/5.3/components/modal/#how-it-works -->
     <div class="row">
-        <h1 class="text-center">Update Workout</h1>
-        <div class="col-md-6 offset-md-3">
+        <h1 class="text-center">Update workout</h1>
+        <div class="session-panel">
             <form action="/workouts/updateWorkout" method="POST" novalidate class="validated-form">
                 <div class="mb-3">
                     <label class="form-label" for="title">Workout Title</label>
@@ -13,27 +13,15 @@
                     <div class="valid-feedback">Looks Good!</div>
 
                 </div>
-                <div class="mb-3 text-center">
-                    <!--- <input class="form-control" type="number" id="timer" name="workout[timer]" placeholder="60"> 
-                       <div class="valid-feedback">Looks Good!</div>--->
-                    
-                       <div class=""  >
-                        <span class=" stopwatch display-7" type="string" id="time">Timer: <%= workout.elapsedTime %> </span>
-                       <button type="button" class="timer-control" id="resetButton" aria-label="Reset timer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6 M20 11a8 8 0 1 0-2 7"/></svg></button>
-                       <button type="button" class="timer-control" id="startButton" aria-label="Start or pause timer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16l10-8z M19 5v14"/></svg></button>
-                      </div>
-                       <!-- <button class="btn btn-warning btn-lg" id="resetButton">Reset</button> -->
-                   </div>
-            
-
-                <div class="mb-3">
+                <%- include('../partials/timer', { duration: workout.elapsedTime }) %>
+      <div class="mb-3">
                     <label class="form-label" for="notes">Notes</label>
-                    <textarea class="form-control" type="text" id="notes" name="workout[notes]" 
+                    <textarea class="form-control" type="text" id="notes" name="workout[notes]"
                         placeholder="Add notes to help your workout"><%= workout.notes %></textarea>
                     <div class="valid-feedback">Looks Good!</div>
                 </div>
-            
-                
+
+
                 <% for (let i=0; i < workout.exercises.length; i++) { %>
 
                 <div class="exercise mb-3">
@@ -45,23 +33,23 @@
                         <label class=" form-control mt-2 mb-2 display-5" id="add-exercise">Exercise <%= i + 1 %>:&nbsp;<%= workout.exercises[i].exercise.name %></label>
                         <input class="form-control" type="text" id="add-exercise" name="workout[exercises][<%= i %>][exercise][name]"
                             value="<%= workout.exercises[i].exercise.name %>" hidden></input>
-               
+
                     </div>
                     <% for (let j=0; j < workout.exercises[i].sets.length; j++) { %>
 <div class = "row row-cols-md-2">
                         <h6 class="card-subtitle mb-2 text-muted" style="margin-left: 2em">Set <%= j + 1 %>:</h6>
 
                         <div class="col">
-                        
+
                                 <label for="sets">Reps</label>
-                         
+
                             <input class="form-control" type="number" id="title" name="workout[exercises][<%= i %>][sets][<%= j %>][reps]"
                                 value="<%= workout.exercises[i].sets[j].reps %>" required></input>
-                                
+
                         </div>
                         <div class="col">
                             <label for="sets">Weight:</label>
-                           
+
                             <input class="form-control" type="number" id="title" name='workout[exercises][<%= i %>][sets][<%= j %>][weight]'
                                 value="<%= workout.exercises[i].sets[j].weight %>" required></input>
 
@@ -72,63 +60,9 @@
                         <% } %>
                             <% } %>
                                 <div class="mb-3 mt-3">
-                                    <button class="btn btn-success" type="submit">Update Workout</button>
+                                    <button class="btn btn-success" type="submit">Update workout</button>
                                 </div>
             </form>
-            <a href="/workouts">All Workouts</a>
+            <a href="/workouts/index">All Workouts</a>
         </div>
     </div>
-
-    <script>
-          
-  let timer;
-  let elapsedTime = 0;
-  let isRunning = false;
-  let formattedTime = '00:00:00';
-
-  function formatTime(ms) {
-      let totalSeconds = Math.floor(ms / 1000);
-      let hours = Math.floor(totalSeconds / 3600);
-      let minutes = Math.floor((totalSeconds % 3600) / 60);
-      let seconds = totalSeconds % 60;
-
-      return `Timer: ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-  }
-
-  function startStopwatch() {
-      if (!isRunning) {
-          isRunning = true;
-          const startTime = Date.now() - elapsedTime;
-          timer = setInterval(() => {
-              elapsedTime = Date.now() - startTime;
-              formattedTime = formatTime(elapsedTime);
-              document.getElementById('time').textContent = formattedTime;
-          }, 1000);
-      }
-  }
-
-  function stopStopwatch() {
-      if (isRunning) {
-          isRunning = false;
-          clearInterval(timer);
-      }
-  }
-
-  function resetStopwatch() {
-      stopStopwatch();
-      elapsedTime = 0;
-      formattedTime = 'Timer: 00:00:00';
-      document.getElementById('time').textContent = formattedTime;
-  }
-
-  document.getElementById('startButton').addEventListener('click', function () {
-      startStopwatch();
-  });
-  document.getElementById('resetButton').addEventListener('click', resetStopwatch);
-
-  document.getElementById('finishButton').addEventListener('click', function () {
-      stopStopwatch();
-      document.getElementById('elapsedTime').value = formattedTime; // Set the hidden input value to the formatted time
-      document.querySelector('form').submit(); // Submits the form when the timer is stopped
-  });
-    </script>

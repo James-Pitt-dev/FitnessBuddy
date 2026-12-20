@@ -1,0 +1,45 @@
+<div class="session-clock">
+  <div><small>Session time</small><span id="time" role="timer"><%= duration %></span></div>
+  <input type="hidden" name="workout[elapsedTime]" id="elapsedTime">
+  <button type="button" id="resetButton" class="btn btn-link">Reset</button>
+  <button type="button" id="startButton" class="btn accent">Start</button>
+</div>
+<script>
+  const sessionClock = (() => {
+    const display = document.getElementById('time');
+    const field = document.getElementById('elapsedTime');
+    const toggle = document.getElementById('startButton');
+    const initial = display.textContent.match(/(\d+):(\d\d):(\d\d)/);
+    let elapsed = initial ? (+initial[1] * 3600 + +initial[2] * 60 + +initial[3]) * 1000 : 0;
+    let started, interval;
+    function render() {
+      const seconds = Math.floor((elapsed + (interval ? performance.now() - started : 0)) / 1000);
+      field.value = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+        .map(n => String(n).padStart(2, '0')).join(':');
+      display.textContent = field.value;
+    }
+    function pause() {
+      if (interval) elapsed += performance.now() - started;
+      clearInterval(interval);
+      interval = null;
+      toggle.textContent = elapsed ? 'Resume' : 'Start';
+      render();
+      return field.value;
+    }
+    toggle.onclick = () => {
+      if (interval) return pause();
+      started = performance.now();
+      interval = setInterval(render, 250);
+      toggle.textContent = 'Pause';
+    };
+    document.getElementById('resetButton').onclick = () => {
+      pause();
+      elapsed = 0;
+      toggle.textContent = 'Start';
+      render();
+    };
+    field.form.addEventListener('submit', pause);
+    render();
+    return { pause };
+  })();
+</script>
