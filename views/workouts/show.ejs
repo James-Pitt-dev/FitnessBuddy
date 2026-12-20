@@ -19,8 +19,8 @@
                     
                        <div class=""  >
                         <span class=" stopwatch display-7" type="string" id="time">Timer: <%= workout.elapsedTime %> </span>
-                       <i class="fas fa-redo-alt fa-2x mt-2" id="resetButton" style="cursor: pointer;"></i>
-                       <i class="fas fa-play fa-2x " id="startButton" style="cursor: pointer;"></i>
+                       <button type="button" class="timer-control" id="resetButton" aria-label="Reset timer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6 M20 11a8 8 0 1 0-2 7"/></svg></button>
+                       <button type="button" class="timer-control" id="startButton" aria-label="Start or pause timer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16l10-8z M19 5v14"/></svg></button>
                       </div>
                        <!-- <button class="btn btn-warning btn-lg" id="resetButton">Reset</button> -->
                    </div>

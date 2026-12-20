@@ -3,47 +3,47 @@
 <section class="landing-page">
   <div class="landing-hero">
     <div class="landing-hero__content">
-      <p class="landing-eyebrow"><i class="fa-solid fa-dumbbell me-2"></i>Your fitness, organized</p>
+      <p class="landing-eyebrow">Personal training log</p>
       <h1>Build strength.<br><span>Track every win.</span></h1>
-      <p class="landing-lead">Fitness Buddy brings your workouts, progress, and personalized guidance together in one focused place.</p>
+      <p class="landing-lead">Plan your workouts, log every set, and see how your strength changes over time.</p>
       <div class="landing-actions">
         <% if (!currentUser) { %>
-          <a href="/register" class="btn btn-primary btn-lg px-4">Start for free <i class="fa-solid fa-arrow-right ms-2"></i></a>
+          <a href="/register" class="btn accent btn-lg px-4">Start for free <span aria-hidden="true">&rarr;</span></a>
           <a href="/login" class="btn btn-outline-light btn-lg px-4">Sign in</a>
         <% } else { %>
-          <a href="/dashboard" class="btn btn-primary btn-lg px-4">Go to dashboard <i class="fa-solid fa-arrow-right ms-2"></i></a>
+          <a href="/dashboard" class="btn accent btn-lg px-4">Go to dashboard <span aria-hidden="true">&rarr;</span></a>
         <% } %>
       </div>
     </div>
   </div>
 
-  <div class="landing-features container">
-    <div class="text-center landing-intro">
-      <p class="landing-eyebrow text-primary">Everything you need</p>
-      <h2>Train with clarity and confidence</h2>
-      <p>Simple tools that make it easier to stay consistent.</p>
+  <div class="landing-features">
+    <div class="landing-intro">
+
+      <h2>Your training toolkit</h2>
+
     </div>
 
     <div class="row g-4">
       <div class="col-md-4">
         <article class="landing-card h-100">
-          <div class="landing-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+          <div class="landing-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5v16h14V5h-4 M9 3h6v4H9z M8 14l3 3 5-6"/></svg></div>
           <h3>Log your workouts</h3>
-          <p>Capture each session and keep your training routine organized in just a few clicks.</p>
+          <p>Save your routine and record weights, reps, and time as you train.</p>
         </article>
       </div>
       <div class="col-md-4">
         <article class="landing-card h-100">
-          <div class="landing-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <div class="landing-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 4 M18 2v6 M15 5h6 M19 16v5 M16.5 18.5h5"/></svg></div>
           <h3>Get AI guidance</h3>
-          <p>Turn questions into useful next steps with a trainer that is ready whenever you are.</p>
+          <p>Ask the AI trainer for a workout plan or help choosing an exercise.</p>
         </article>
       </div>
       <div class="col-md-4">
         <article class="landing-card h-100">
-          <div class="landing-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="landing-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M6 15l5-6 4 3 6-8"/></svg></div>
           <h3>See your progress</h3>
-          <p>Look back on your consistency, celebrate milestones, and keep your momentum going.</p>
+          <p>Compare recent sessions and chart your progress for each exercise.</p>
         </article>
       </div>
     </div>

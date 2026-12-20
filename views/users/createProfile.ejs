@@ -5,15 +5,15 @@
 <!-- How forms in express/node work, each input is submitted to the route in the form action attribute url. They are then accessed under the key of the input name attribute. We would grab those in the route logic and save them to database. routes are kept in routes/users.js
 
 ex. a current weight input is submitted here, you go to the route: route.post('/users/createProfile', whateverFunction) and grab the current weight input by const currentWeight = req.body.user[currentWeight]; and do logic to save it to the database along with every other input we want. --> 
-<div class="container py-2 h-50">
-    <div class="row d-flex justify-content-center align-items-center h-50">
+<div class="container py-2">
+    <div class="row d-flex justify-content-center align-items-center">
         <div class="col-12 col-md-8 col-lg-6 col-xl-5">
-            <div class="card bg-dark text-white" style="border-radius: 1rem;">
+            <div class="card profile-setup text-white" style="border-radius: 1rem;">
                 <div class="card-body p-4 text-center">
                     <div class="mb-md-6 mt-md-4 pb-4">
                         <div class="row">
                             <h1 class="text-center mb-3">Set Profile Data</h1>
-                            <div class="col-8 offset-2">
+                            <div class="col-12">
                                 <form action="/createProfile" method="POST" novalidate class="validated-form">
                                     
                                     <div class="container-fluid"  id="Form1">    

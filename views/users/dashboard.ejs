@@ -1,29 +1,10 @@
 <% layout('layouts/boilerplate') %>
-<style>
-  .bg-blue-1 {
-      background-color: #3468af !important; /* First shade of blue */
-  }
-  .bg-blue-2 {
-      background-color: #418cdb !important; /* Second shade of blue */
-  }
-  .bg-blue-3 {
-      background-color: #43a3df !important; /* Third shade of blue */
-  }
-  .fixed-box {
-            height: 150px;  /* Adjust the height */
-       
-            width: 320px;   /* Adjust the width */
-  }
-  .fixed-box2 {
-            height: 250px;  /* Adjust the height */
-            width: 320px;   /* Adjust the width */
-  }
-</style>
+
 <div class="container mt-2">
-  <h2 class="text-center mb-1 display-4">Hello, <%= name %>!</h2>
-  <div class="row text-right align-items-center">
-      <div class="col-md-3 offset-md-1">
-          <div class="card bg-blue-1 fixed-box text-white shadow-lg">
+  <h2 class="mb-4">Hello, <%= name %>!</h2>
+  <div class="row g-3 metrics">
+      <div class="col-md-4">
+          <div class="card bg-blue-1 h-100 text-white">
               <div class="card-body " >
                   
                   <p class="card-text"><strong>Current Weight:</strong> <%= currentWeight %> lbs</p>
@@ -33,16 +14,16 @@
               </div>
           </div>
       </div>
-    <div class="col-md-3">
-      <div class="card bg-blue-2 fixed-box text-white shadow-lg">
+    <div class="col-md-4">
+      <div class="card bg-blue-2 h-100 text-white">
         <div class="card-body">
           <h3>Total Workouts</h3>
           <p class="display-4"><%= totalWorkouts %></p>
         </div>
       </div>
     </div>
-    <div class="col-md-3">
-      <div class="card bg-blue-3 fixed-box text-white shadow-lg" >
+    <div class="col-md-4">
+      <div class="card bg-blue-3 h-100 text-white" >
         <div class="card-body">
           <h4>Total Time Spent</h4>
           <p class="display-7"><%= Math.floor(totalTimeSpent / 3600) %>h <%= Math.floor((totalTimeSpent % 3600) / 60) %>m</p>
@@ -52,10 +33,11 @@
   </div>
 
   <h2 class="text-center mt-5">Recent Workouts</h2>
+  <% if (!recentWorkouts.length) { %><p class="text-center"><a href="/workouts/new">Log your first workout</a></p><% } %>
   <div class="row">
     <% recentWorkouts.forEach(workout => { %>
-          <div class="col-md-2  offset-md-1 shadow-lg">
-              <div class="card fixed-box2">
+          <div class="col-md-6 col-lg-4 mb-3">
+              <div class="card h-100">
                   <div class="card-body ">
                       <h5 class="card-title"><%= workout.title %> - <%= workout.date.toLocaleDateString() %></h5>
                    
@@ -85,7 +67,7 @@
     <div class="container mt-2">
       <h2 class="text-center mt-5">Search Exercise Progress Charts</h2>
       <div class="search-container ">
-        <input type="text" id="exerciseSearchInput" placeholder="Search for an exercise..." class="form-control mb-3 shadow-lg">
+        <input type="text" id="exerciseSearchInput" aria-label="Exercise name" placeholder="Search for an exercise..." class="form-control mb-3 shadow-lg">
         <button id="searchButton" class="btn btn-primary mb-3 text-center">Search</button>
       </div>
     </div>
@@ -374,7 +356,7 @@ function createOrUpdateChart(dates, weights) {
                 },
                 options: {
                   maintainAspectRatio: false,
-                  responsive: false,
+                  responsive: true,
                     plugins: {
                         legend: {
                             position: 'top',

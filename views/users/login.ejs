@@ -1,12 +1,12 @@
 <% layout('layouts/boilerplate'); %>
-<div class="container py-2 h-50">
-    <div class="row d-flex justify-content-center align-items-center h-50">
+<div class="container py-2">
+    <div class="row d-flex justify-content-center align-items-center">
       <div class="col-12 col-md-8 col-lg-6 col-xl-5">
-        <div class="card bg-dark text-white" style="border-radius: 1rem;">
+        <div class="card auth" style="border-radius: 1rem;">
           <div class="card-body p-4 text-center">
             <div class="mb-md-4 mt-md-2 pb-2">
-              <h2 class="fw-bold mb-2 text-uppercase">Login</h2>
-              <p class="text-white-50 mb-3">Please enter your login and password!</p>
+              <h2 class="fw-bold mb-2 ">Welcome back</h2>
+              <p class="text-secondary mb-3">Sign in to Fitness Buddy.</p>
                 <form action="/login" method="POST" class="validated-form" novalidate>   
                     <div class="form-group">    
                         <label class="form-label" for="username">Username</label>
@@ -22,11 +22,11 @@
                             Looks Good!
                         </div>
                     </div>
-                    <button class="btn btn-outline-light btn-lg px-5" type="submit">Log In</button>
+                    <button class="btn btn-primary w-100" type="submit">Log In</button>
                 </form>
             </div>
             <div>
-             <p class="mb-0">Don't have an account? <a href="/register" class="text-white-50 fw-bold">Sign Up</a></p>
+             <p class="mb-0">Don't have an account? <a href="/register" class="text-secondary fw-bold">Sign Up</a></p>
            </div>
          </div>
        </div>

@@ -1,7 +1,7 @@
 <% layout('layouts/boilerplate') %>
 
-<div class="container d-flex flex-column" style="height: 100vh;">
-    <div class="chat-box flex-grow-1 overflow-auto" id="chatBox" style="padding-bottom: 60px;">
+<div class="container d-flex flex-column conversation">
+    <div class="chat-box flex-grow-1 overflo" id="chatBox">
         <% if(pastMessages.length == 0) { %>
             <div class="row m-2">
                 <div class="col-md-8 offset-md-2">
@@ -57,12 +57,12 @@
     </div>
 
     <form id="chatForm" novalidate class="validated-form">
-        <div class="container mb-1 fixed-bottom">
+        <div class="container mb-1">
             <div class="row justify-content-center">
-                <div class="col-10 col-md-8">
+                <div class="col-12 col-md-8">
                     <div class="input-group">
-                        <textarea class="form-control border-dark shadow-lg bg-body rounded-3 w-auto" 
-                                  type="text" id="userChat" name="AI[userChat]" cols="25" rows="3" 
+                        <textarea class="form-control border-dark shadow-lg bg-body rounded-3 "
+                                  aria-label="Message AI trainer" id="userChat" name="AI[userChat]" cols="25" rows="3"
                                   placeholder="Type your message..." required></textarea>
                         <button class="btn btn-success shadow-lg border-thick border-dark rounded-3">Send</button>
                     </div>

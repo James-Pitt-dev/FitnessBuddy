@@ -1,34 +1,18 @@
 <% layout('layouts/boilerplate') %>
-
-    <!-- {"bodyPart", "equipment", "gifUrl", "id", "name", "target", "secondaryMuscles", "instructions"} -->
-
-    <h1>All Exercise Catalogs</h1>
-    <nav class="navbar bg-body-tertiary">
-        <div class="container-fluid">
-          <form class="d-flex" role="search" action="/exercises/search" method="post" novalidate class="validated-form">
-            <button class="btn btn-outline-success" type="submit">Search</button>
-            <input class="form-control me-8" type="text" name="search" id="search" placeholder="Enter a keyword..." aria-label="Search">        
-          </form>
-        </div>
-      </nav>
-    <br>
-    <% for(let workout of workouts){ %>
-        <div class="card mb-2">
-            <div class="row">
-                <div class="col-md-4">
-                    <img src="<%= workout.gifUrl %>" alt="" class="img-fluid" loading="lazy">
-                </div>
-                <div class="col-md-8">
-                    <div class="card-body p-2">
-                        <h5 class="card-title text-bold">
-                            <%= workout.name %>
-                        </h5>
-                        <p class="card-text text-muted">
-                            <%= workout.bodyPart %>
-                        </p>
-                        <a href="/exercises/<%= workout.id %>" class="btn btn-primary mt-3">View</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <% } %>
+<h1>Exercise library</h1>
+<form class="d-flex gap-2 my-4" role="search" action="/exercises/search" method="post">
+  <input class="form-control" type="search" name="search" id="search" placeholder="Search exercises" aria-label="Search exercises">
+  <button class="btn btn-primary" type="submit">Search</button>
+</form>
+<% if (!workouts.length) { %><p>No exercises found. <a href="/exercises">Show all exercises</a></p><% } %>
+<div class="library">
+  <% for (const workout of workouts) { %>
+    <a class="card" href="/exercises/<%= workout.id %>">
+      <img src="<%= workout.gifUrl %>" alt="" loading="lazy">
+      <div class="card-body">
+        <small><%= workout.bodyPart %></small>
+        <h2 class="h5 mt-2"><%= workout.name %></h2>
+      </div>
+    </a>
+  <% } %>
+</div>
